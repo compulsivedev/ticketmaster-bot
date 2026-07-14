@@ -232,7 +232,8 @@ ticketmaster-bot/
 ├── tests/                            # pytest + pytest-asyncio + real Chromium
 ├── sessions/                         # Playwright persistent profiles (gitignored)
 ├── logs/                             # Runtime logs + per-run artefact dirs (gitignored)
-├── requirements.txt
+├── requirements.txt                  # Runtime dependencies
+├── requirements-dev.txt              # Dev/test toolchain (pytest, ruff, mypy)
 ├── pyproject.toml
 └── README.md
 ```
@@ -329,6 +330,13 @@ via `src/utils/history.py`. See
 schema.
 
 ## Development
+
+Install the development toolchain (pytest, ruff, mypy — pulls in
+`requirements.txt` too) before running the validators below:
+
+```bash
+pip install -r requirements-dev.txt
+```
 
 ```bash
 .venv/bin/python -m pytest                                  # full suite
